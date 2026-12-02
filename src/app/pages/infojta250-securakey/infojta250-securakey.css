@@ -91,11 +91,27 @@
   align-items: flex-start;
 }
 
+/* Figure holding the image and its caption */
+.page-infojta250-securakey .jta-featured-image {
+  width: 100%;
+  max-width: 350px;
+  margin: 0;
+}
+
 .page-infojta250-securakey .jta-featured-image img {
   width: 100%;
   max-width: 350px;
   height: auto;
   display: block;
+}
+
+.page-infojta250-securakey .jta-image-caption {
+  margin-top: 10px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.6;
+  color: #555;
+  text-align: center;
 }
 
 /* Text */
@@ -104,6 +120,35 @@
   line-height: 1.6;
   margin-bottom: 15px;
   color: #444;
+}
+
+/* Main content sub-headings */
+.page-infojta250-securakey .jta-subheading {
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #555;
+  margin: 26px 0 12px;
+}
+
+/* Bulleted lists in the main content */
+.page-infojta250-securakey .jta-bullets {
+  list-style-type: disc;
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.page-infojta250-securakey .jta-bullets li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+/* Trademark note */
+.page-infojta250-securakey .jta-disclaimer {
+  margin-top: 24px;
 }
 
 /* ==========================================================================
@@ -223,6 +268,11 @@
   .page-infojta250-securakey .jta-grid-layout {
     flex-direction: column;
     text-align: center;
+  }
+
+  /* Keep the text and lists left-aligned on mobile */
+  .page-infojta250-securakey .jta-content-col {
+    text-align: left;
   }
 
   .page-infojta250-securakey .jta-image-col {

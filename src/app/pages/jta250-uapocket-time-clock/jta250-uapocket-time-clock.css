@@ -110,8 +110,45 @@
     text-decoration: underline;
 }
 
+/* Keep the Product Info button free of the text-link underline */
+.post-text-content a.hero-button {
+    text-decoration: none;
+}
+
+/* Sub-headings inside the post text */
+.post-text-content .post-subheading {
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #333;
+    margin: 28px 0 12px;
+}
+
+/* Bulleted lists inside the post text */
+.post-text-content .post-bullets {
+    list-style-type: disc;
+    margin: 0 0 20px;
+    padding-left: 22px;
+}
+
+.post-text-content .post-bullets li {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+/* Trademark note */
+.post-text-content .post-disclaimer {
+    margin-top: 24px;
+    margin-bottom: 30px;
+}
+
+/* Image with caption */
 .post-sidebar-image {
     flex: 0 0 400px; /* Fixed width for image */
+    margin: 0;
 }
 
 .post-sidebar-image img {
@@ -119,6 +156,16 @@
     height: auto;
     border-radius: 8px;
     box-shadow: 3px 3px 30px rgba(0,0,0,0.1);
+}
+
+.post-image-caption {
+    margin-top: 12px;
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #555;
+    text-align: center;
 }
 
 /* Custom Button Style for this page */

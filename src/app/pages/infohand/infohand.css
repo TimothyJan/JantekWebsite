@@ -91,11 +91,27 @@
   align-items: flex-start;
 }
 
+/* Figure holding the image and its caption */
+.page-infohand .hand-featured-image {
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+}
+
 .page-infohand .hand-featured-image img {
   width: 100%;
   max-width: 400px;
   height: auto;
   display: block;
+}
+
+.page-infohand .hand-image-caption {
+  margin-top: 10px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+  color: #555;
+  text-align: left;
 }
 
 /* Text */
@@ -104,6 +120,53 @@
   line-height: 1.6;
   margin-bottom: 15px;
   color: #444;
+}
+
+/* Main content sub-headings */
+.page-infohand .hand-subheading {
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #555;
+  margin: 26px 0 12px;
+}
+
+/* Bulleted lists */
+.page-infohand .hand-bullets {
+  list-style-type: disc;
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.page-infohand .hand-bullets li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+/* FAQ */
+.page-infohand .hand-faq-item {
+  margin-bottom: 18px;
+}
+
+.page-infohand .hand-faq-question {
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #333;
+  margin: 0 0 2px;
+}
+
+.page-infohand .hand-faq-item p {
+  margin: 0;
+}
+
+/* Trademark note */
+.page-infohand .hand-disclaimer {
+  margin-top: 24px;
 }
 
 /* ==========================================================================
@@ -167,6 +230,11 @@
   .page-infohand .hand-grid-layout {
     flex-direction: column;
     text-align: center;
+  }
+
+  /* Keep the text and lists left-aligned on mobile */
+  .page-infohand .hand-content-col {
+    text-align: left;
   }
 
   .page-infohand .hand-image-col {
