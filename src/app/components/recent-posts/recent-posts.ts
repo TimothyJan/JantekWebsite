@@ -1,5 +1,5 @@
-import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, input } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 export interface RecentPost {
   link: string;
@@ -11,7 +11,7 @@ export interface RecentPost {
 
 // Add or reorder posts here and every blog post page updates.
 const RECENT_POSTS: RecentPost[] = [
-    {
+  {
     link: '/jta250-uapocket-time-clock',
     image: 'assets/images/JTA-250UAPocket.jpg',
     imageAlt: 'JTA250 UA-Pocket Time Clock',
@@ -51,15 +51,24 @@ export class RecentPosts {
   /** Heading shown above the list. */
   title = input('Recent Posts');
 
-  /** Route of the current post (e.g. '/my-post') so it is not listed in its own recent posts. */
+  /**
+   * Optional extra route to hide (with or without the leading slash).
+   * The page this component sits on is always hidden automatically.
+   */
   exclude = input('');
 
   /** Maximum number of posts to show. */
   limit = input(3);
 
-  visiblePosts = computed(() =>
-    RECENT_POSTS
-      .filter(post => post.link !== this.exclude())
-      .slice(0, this.limit())
-  );
+  /** Route of the page this component is placed on, e.g. '/jta250-uapocket-time-clock'. */
+  private readonly currentLink =
+    '/' + (inject(ActivatedRoute).snapshot.routeConfig?.path ?? '');
+
+  visiblePosts = computed(() => {
+    const extra = this.exclude() ? '/' + this.exclude().replace(/^\//, '') : '';
+
+    return RECENT_POSTS
+      .filter(post => post.link !== this.currentLink && post.link !== extra)
+      .slice(0, this.limit());
+  });
 }
