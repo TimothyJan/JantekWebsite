@@ -1,12 +1,5 @@
 <!-- Top Banner Section -->
-<section class="blog-banner">
-    <!-- Background image as an img tag -->
-    <img src="assets/images/Blog-Banner-News-and-Resources-1.jpg" class="banner-bg-image" alt="News and Resources Banner">
-
-    <div class="banner-content">
-        <h2>NEWS &amp; RESOURCES</h2>
-    </div>
-</section>
+<app-blog-banner />
 
 <!-- Main Content Section -->
 <section class="blog-content-section">
@@ -194,44 +187,7 @@
         </div>
 
         <!-- Recent Posts Section -->
-        <div class="recent-posts-section">
-            <h3 class="recent-posts-title">Recent Posts</h3>
-
-            <div class="recent-posts-list">
-                <!-- Post 1 -->
-                <article class="recent-post-item">
-                    <a routerLink="/jta550-rosslare-time-clock-with-temperature-scanner" class="recent-post-image-link">
-                        <img src="assets/images/News-JTA550-Face-Reader-Time-Clock-with-Temperature-Reader.jpg" alt="JTA550T Time Clock">
-                    </a>
-                    <div class="recent-post-content">
-                        <h4><a routerLink="/jta550-rosslare-time-clock-with-temperature-scanner">JTA550T Time Clock with Temperature Scanner</a></h4>
-                        <p>Built with high-accuracy thermal imaging technology, JTA550T is a special version of FaceSCAN terminal, designed to enforce contactless fever detection,</p>
-                    </div>
-                </article>
-
-                <!-- Post 2 -->
-                <article class="recent-post-item">
-                    <a routerLink="/california_consumer_privacy_act" class="recent-post-image-link">
-                        <img src="assets/images/Blogs-California-Consumer-Privacy-Act-opt.jpg" alt="CCPA Compliance">
-                    </a>
-                    <div class="recent-post-content">
-                        <h4><a routerLink="/california_consumer_privacy_act">California Consumer Privacy Act (CCPA) Biometric Compliance</a></h4>
-                        <p>The&nbsp;California Consumer Privacy Act (CCPA)1, officially referenced as&nbsp;AB-375, is a bill passed by Governor Jerry Brown on June 28, 2018</p>
-                    </div>
-                </article>
-
-                <!-- Post 3 -->
-                <article class="recent-post-item">
-                    <a routerLink="/nj-paid-sick-leave-act-for-new-jersey-customers" class="recent-post-image-link">
-                        <img src="assets/images/Blogs-NJ-Paid-Sick-Leave.jpg" alt="NJ Paid Sick Leave Act">
-                    </a>
-                    <div class="recent-post-content">
-                        <h4><a routerLink="/nj-paid-sick-leave-act-for-new-jersey-customers">NJ PAID SICK LEAVE ACT (for New Jersey customers)</a></h4>
-                        <p>New Jersey Paid Sick Leave Act &ndash; effective Oct. 29, 2018: Employees will accrue one hour of paid sick leave</p>
-                    </div>
-                </article>
-            </div>
-        </div>
+        <app-recent-posts />
 
     </div>
 </section>

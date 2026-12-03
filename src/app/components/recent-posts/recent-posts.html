@@ -1,0 +1,17 @@
+<div class="recent-posts-section">
+    <h3 class="recent-posts-title">{{ title() }}</h3>
+
+    <div class="recent-posts-list">
+        @for (post of visiblePosts(); track post.link) {
+            <article class="recent-post-item">
+                <a [routerLink]="post.link" class="recent-post-image-link">
+                    <img [src]="post.image" [alt]="post.imageAlt">
+                </a>
+                <div class="recent-post-content">
+                    <h4><a [routerLink]="post.link">{{ post.title }}</a></h4>
+                    <p>{{ post.excerpt }}</p>
+                </div>
+            </article>
+        }
+    </div>
+</div>

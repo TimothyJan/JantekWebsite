@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Blog Banner Component Styles
+   ========================================================================== */
+
+.blog-banner {
+    position: relative;
+    min-height: 396px;
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+    overflow: hidden;
+    background-color: #f0f0f0; /* Fallback */
+}
+
+/* Background image tag styling */
+.banner-bg-image {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Content sits above the image */
+.banner-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 15px;
+}
+
+.blog-banner h2 {
+    color: #3162C9;
+    font-family: "Exo 2", sans-serif;
+    font-size: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1em;
+    letter-spacing: 0.6px;
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+    .blog-banner h2 {
+        font-size: 28px;
+        text-align: center;
+    }
+}

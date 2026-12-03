@@ -8,43 +8,7 @@
 }
 
 /* ==========================================================================
-   1. HERO BANNER
-   ========================================================================== */
-.page-daylight .dyl-hero {
-  position: relative;
-  min-height: 396px;
-  background-color: #f0f0f0; /* Fallback */
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-
-/* Background image tag styling */
-.page-daylight .dyl-hero-bg {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  z-index: 0;
-}
-
-.page-daylight .dyl-hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 40px 20px;
-  width: 100%;
-}
-
-.page-daylight .dyl-hero-title {
-  /* Hide the title since it's baked into the background image to match the original */
-  display: none;
-}
-
-/* ==========================================================================
-   2. MAIN CONTENT WRAPPER
+   1. MAIN CONTENT WRAPPER
    ========================================================================== */
 .page-daylight .dyl-main {
   padding: 50px 0 80px;
@@ -58,7 +22,7 @@
 }
 
 /* ==========================================================================
-   3. POST TITLE & META
+   2. POST TITLE & META
    ========================================================================== */
 .page-daylight .dyl-post-title {
   font-family: "Exo 2", sans-serif;
@@ -115,7 +79,7 @@
 }
 
 /* ==========================================================================
-   4. BODY ROW (text | image)
+   3. BODY ROW (text | image)
    ========================================================================== */
 .page-daylight .dyl-body-row {
   display: flex;
@@ -187,7 +151,7 @@
 }
 
 /* ==========================================================================
-   5. POST NAVIGATION (prev / next)
+   4. POST NAVIGATION (prev / next)
    ========================================================================== */
 .page-daylight .dyl-post-nav {
   display: flex;
@@ -265,95 +229,15 @@
 }
 
 /* ==========================================================================
-   6. RECENT POSTS (matches other blog pages)
-   ========================================================================== */
-.page-daylight .recent-posts-title {
-  font-family: "Exo 2", sans-serif;
-  font-size: 25px;
-  font-weight: 600;
-  color: #FAB607;
-  text-transform: capitalize;
-  margin-bottom: 30px;
-}
-
-.page-daylight .recent-post-item {
-  display: flex;
-  background-color: #ffffff;
-  border-radius: 5px;
-  box-shadow: 3px 3px 25px rgba(0, 0, 0, 0.08);
-  margin-bottom: 30px;
-  overflow: hidden;
-  transition: transform 0.3s;
-}
-
-.page-daylight .recent-post-item:hover {
-  transform: translateY(-3px);
-}
-
-.page-daylight .recent-post-image-link {
-  flex: 0 0 30%;
-  display: block;
-  overflow: hidden;
-}
-
-.page-daylight .recent-post-image-link img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.page-daylight .recent-post-content {
-  flex: 1;
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.page-daylight .recent-post-content h4 {
-  margin: 0 0 10px 0;
-  font-family: "Exo 2", sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.page-daylight .recent-post-content h4 a {
-  color: #3162C9;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.page-daylight .recent-post-content h4 a:hover {
-  color: #16AAF0;
-}
-
-.page-daylight .recent-post-content p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #555;
-  margin: 0;
-}
-
-/* ==========================================================================
-   7. RESPONSIVE
+   5. RESPONSIVE
    ========================================================================== */
 @media (max-width: 1024px) {
-  .page-daylight .dyl-hero {
-    min-height: 260px;
-  }
-
   .page-daylight .dyl-post-title {
     font-size: 30px;
   }
 }
 
 @media (max-width: 767px) {
-  .page-daylight .dyl-hero {
-    min-height: 200px;
-    padding: 30px 0;
-  }
-
   .page-daylight .dyl-main {
     padding: 30px 0 60px;
   }
@@ -407,15 +291,5 @@
 
   .page-daylight .dyl-nav-title {
     font-size: 16px;
-  }
-
-  /* Recent posts: stack image on top, text below */
-  .page-daylight .recent-post-item {
-    flex-direction: column;
-  }
-
-  .page-daylight .recent-post-image-link {
-    flex: 0 0 auto;
-    height: 200px;
   }
 }
