@@ -3,6 +3,12 @@
 /ai_prompts
 /static
 
+/api/bin
+/api/obj
+/api/appsettings.Production.json
+/api/appsettings.Development.json
+/api/appsettings.json
+
 # Compiled output
 /dist
 /tmp
