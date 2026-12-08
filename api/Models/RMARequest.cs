@@ -1,63 +1,83 @@
 using System.ComponentModel.DataAnnotations;
+using Jantek.FormsApi.Services;
+using Jantek.FormsApi.Validation;
 
 namespace Jantek.FormsApi.Models;
 
-public class RmaRequest : IFormRequest
+public sealed class RmaRequest : IFormRequest
 {
-  [Required, StringLength(100)] public string Name { get; set; } = "";
-  [Required, StringLength(150)] public string Company { get; set; } = "";
-  [Required, StringLength(300)] public string Address { get; set; } = "";
-  [Required, StringLength(100)] public string City { get; set; } = "";
-  [Required, StringLength(100)] public string State { get; set; } = "";
-  [Required, StringLength(60)] public string Country { get; set; } = "";
-  [StringLength(40)] public string? Phone { get; set; }
-  [StringLength(40)] public string? Fax { get; set; }
-  [Required, EmailAddress, StringLength(200)] public string Email { get; set; } = "";
+  [StringLength(200)]
+  public string? Website { get; set; }
+
+  [NotBlank, StringLength(100)] public string Name { get; set; } = "";
+
+  [NotBlank, StringLength(150)] public string Company { get; set; } = "";
+
+  [NotBlank, StringLength(300)] public string Address { get; set; } = "";
+
+  [NotBlank, StringLength(100)] public string City { get; set; } = "";
+
+  [NotBlank, StringLength(100)] public string State { get; set; } = "";
+
+  [NotBlank, StringLength(60)] public string Country { get; set; } = "";
+
+  [RegularExpression(Patterns.Phone, ErrorMessage = "Enter a valid phone number.")]
+  public string? Phone { get; set; }
+
+  [RegularExpression(Patterns.Phone, ErrorMessage = "Enter a valid fax number.")]
+  public string? Fax { get; set; }
+
+  [NotBlank, StringLength(200)]
+  [RegularExpression(Patterns.Email, ErrorMessage = "Enter a valid email address.")]
+  public string Email { get; set; } = "";
+
   [StringLength(100)] public string? Describe { get; set; }
+
   [StringLength(100)] public string? TerminalType { get; set; }
 
-  // The page uses a multi-select, so Angular sends an array
-  [MaxLength(10)] public List<string>? ConnectionType { get; set; }
+  [StringLength(100)] public string? ConnectionType { get; set; }
 
-  [StringLength(300)] public string? ExternalDevices { get; set; }
-  [Required, StringLength(100)] public string SoftwareVersion { get; set; } = "";
+  [StringLength(200)] public string? ExternalDevices { get; set; }
+
+  [NotBlank, StringLength(100)] public string SoftwareVersion { get; set; } = "";
+
   [StringLength(10)] public string? ReproduceError { get; set; }
-  [StringLength(500)] public string? How { get; set; }
-  [Required, StringLength(4000)] public string ProblemDescription { get; set; } = "";
+
+  [StringLength(300)] public string? How { get; set; }
+
+  [NotBlank, StringLength(3000)] public string ProblemDescription { get; set; } = "";
+
   [StringLength(50)] public string? PreferredContact { get; set; }
 
-  // Honeypot
-  [StringLength(200)] public string? Website { get; set; }
+  public FormKind Kind => FormKind.Rma;
+  public string Subject => "Mail from \"Request an RMA\" page";
+  public string SenderEmail => Email ?? "";
+  public string SenderName => Name ?? "";
 
-  public string? GetSenderName() => Name;
-
-  public string BuildSubject() =>
-      $"[Jantek Website] RMA Request - {FormText.OneLine(Company)}";
-
-  public string BuildBody() => string.Join(Environment.NewLine, new[]
+  public void WriteBody(Services.BodyBuilder body)
   {
-        "New RMA request from the Jantek website",
-        "",
-        FormText.Line("Name", Name),
-        FormText.Line("Company", Company),
-        FormText.Line("Address", Address),
-        FormText.Line("City", City),
-        FormText.Line("State/Province", State),
-        FormText.Line("Country", Country),
-        FormText.Line("Phone", Phone),
-        FormText.Line("Fax", Fax),
-        FormText.Line("Email", Email),
-        FormText.Line("Describes", Describe),
-        "",
-        FormText.Line("Terminal type", TerminalType),
-        FormText.Line("Connection type", ConnectionType is { Count: > 0 } ? string.Join(", ", ConnectionType) : null),
-        FormText.Line("External devices", ExternalDevices),
-        FormText.Line("Software version", SoftwareVersion),
-        FormText.Line("Can reproduce error", ReproduceError),
-        FormText.Line("If so, how", How),
-        FormText.Line("Preferred contact", PreferredContact),
-        "",
-        "Problem description:",
-        ProblemDescription.Trim(),
-    });
+    body.Section("Contact Info:")
+        .Line("Name", Name)
+        .Line("Company", Company)
+        .Line("Address", Address)
+        .Line("City", City)
+        .Line("State/Province", State)
+        .Line("Country", Country)
+        .Line("Phone", Phone)
+        .Line("Fax", Fax)
+        .Line("Email", Email)
+        .Line("What best describes you?", Describe);
+
+    body.Section("Equipment:")
+        .Line("Terminal Type", TerminalType)
+        .Line("Connection Type", ConnectionType)
+        .Line("External Devices attached to reader", ExternalDevices)
+        .Line("Software Version", SoftwareVersion);
+
+    body.Section("Problem:")
+        .Line("Can you reproduce the error?", ReproduceError)
+        .Line("If so, How?", How)
+        .Line("Problem Description and Notes", ProblemDescription)
+        .Line("How would you prefer to be contacted?", PreferredContact);
+  }
 }
