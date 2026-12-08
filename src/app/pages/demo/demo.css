@@ -182,6 +182,7 @@
 
 .page-demo .dmo-form-row .dmo-form-group {
   flex: 1;
+  min-width: 0;
 }
 
 .page-demo .dmo-form-group label {
@@ -214,6 +215,22 @@
 .page-demo .dmo-form-group select:focus,
 .page-demo .dmo-form-group textarea:focus {
   border-color: #237ACF;
+}
+
+/* Validation: red border and message under an invalid field */
+.page-demo .dmo-form-group input.invalid,
+.page-demo .dmo-form-group select.invalid,
+.page-demo .dmo-form-group textarea.invalid {
+  border-color: #d93025;
+}
+
+.page-demo .dmo-form-error {
+  display: block;
+  margin-top: 4px;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #d93025;
 }
 
 .page-demo .dmo-radio-group {

@@ -41,75 +41,100 @@
           <h3 class="dmo-form-title">INCOMPLETE- IN PROGRESS, NEED TO MAKE BACKEND</h3>
           <h3 class="dmo-form-title">Request a personalized demo</h3>
 
-          <form (ngSubmit)="onSubmit()" class="dmo-form">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dmo-form" novalidate>
 
             <!-- Radio -->
             <div class="dmo-form-group">
-              <label>Are you a current Paycom client?*</label>
-              <div class="dmo-radio-group">
-                <label><input type="radio" name="isClient" value="Yes" [(ngModel)]="formData.isClient" required> Yes</label>
-                <label><input type="radio" name="isClient" value="No" [(ngModel)]="formData.isClient" required> No</label>
+              <label id="isClientLabel">Are you a current Jantek client?*</label>
+              <div class="dmo-radio-group" role="radiogroup" aria-labelledby="isClientLabel">
+                <label><input type="radio" formControlName="isClient" value="Yes"> Yes</label>
+                <label><input type="radio" formControlName="isClient" value="No"> No</label>
               </div>
+              @if (hasError('isClient')) {
+                <span class="dmo-form-error">{{ errorMessage('isClient') }}</span>
+              }
             </div>
 
             <!-- Company Name -->
             <div class="dmo-form-group">
-              <input type="text" name="companyName" placeholder="Company Name" [(ngModel)]="formData.companyName" required>
+              <input type="text" formControlName="companyName" placeholder="Company Name*" aria-label="Company Name" autocomplete="organization" [class.invalid]="hasError('companyName')">
+              @if (hasError('companyName')) {
+                <span class="dmo-form-error">{{ errorMessage('companyName') }}</span>
+              }
             </div>
 
             <!-- First & Last Name -->
             <div class="dmo-form-row">
               <div class="dmo-form-group">
-                <input type="text" name="firstName" placeholder="First Name" [(ngModel)]="formData.firstName">
+                <input type="text" formControlName="firstName" placeholder="First Name" aria-label="First Name" autocomplete="given-name" [class.invalid]="hasError('firstName')">
+                @if (hasError('firstName')) {
+                  <span class="dmo-form-error">{{ errorMessage('firstName') }}</span>
+                }
               </div>
               <div class="dmo-form-group">
-                <input type="text" name="lastName" placeholder="Last Name" [(ngModel)]="formData.lastName">
+                <input type="text" formControlName="lastName" placeholder="Last Name" aria-label="Last Name" autocomplete="family-name" [class.invalid]="hasError('lastName')">
+                @if (hasError('lastName')) {
+                  <span class="dmo-form-error">{{ errorMessage('lastName') }}</span>
+                }
               </div>
             </div>
 
             <!-- Role -->
             <div class="dmo-form-group">
-              <input type="text" name="role" placeholder="Your role with the company*" [(ngModel)]="formData.role" required>
+              <input type="text" formControlName="role" placeholder="Your role with the company*" aria-label="Your role with the company" autocomplete="organization-title" [class.invalid]="hasError('role')">
+              @if (hasError('role')) {
+                <span class="dmo-form-error">{{ errorMessage('role') }}</span>
+              }
             </div>
 
             <!-- Email -->
             <div class="dmo-form-group">
-              <input type="email" name="email" placeholder="Work Email" [(ngModel)]="formData.email">
+              <input type="email" formControlName="email" placeholder="Work Email*" aria-label="Work Email" autocomplete="email" [class.invalid]="hasError('email')">
+              @if (hasError('email')) {
+                <span class="dmo-form-error">{{ errorMessage('email') }}</span>
+              }
             </div>
 
             <!-- Employees & Zip -->
             <div class="dmo-form-row">
               <div class="dmo-form-group">
-                <label>Number of employees</label>
-                <select name="employees" [(ngModel)]="formData.employees">
-                  <option value="0-49">0-49</option>
-                  <option value="50-99">50-99</option>
-                  <option value="100-4999">100-4999</option>
-                  <option value="5000-9999">5000-9999</option>
-                  <option value="10000+">10000+</option>
+                <label for="employees">Number of employees</label>
+                <select id="employees" formControlName="employees">
+                  @for (option of employeeRanges; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
                 </select>
               </div>
               <div class="dmo-form-group">
-                <label>Company Zip Code*</label>
-                <input type="text" name="zipCode" [(ngModel)]="formData.zipCode" required>
+                <label for="zipCode">Company Zip Code*</label>
+                <input id="zipCode" type="text" formControlName="zipCode" autocomplete="postal-code" [class.invalid]="hasError('zipCode')">
+                @if (hasError('zipCode')) {
+                  <span class="dmo-form-error">{{ errorMessage('zipCode') }}</span>
+                }
               </div>
             </div>
 
             <!-- Phone -->
             <div class="dmo-form-group">
-              <input type="tel" name="phone" placeholder="Your Phone Number" [(ngModel)]="formData.phone" required>
+              <input type="tel" formControlName="phone" placeholder="Your Phone Number*" aria-label="Your Phone Number" autocomplete="tel" [class.invalid]="hasError('phone')">
+              @if (hasError('phone')) {
+                <span class="dmo-form-error">{{ errorMessage('phone') }}</span>
+              }
             </div>
 
             <!-- Comments -->
             <div class="dmo-form-group">
-              <textarea name="comments" rows="4" placeholder="Comments, questions or available dates/times for your personalized demo." [(ngModel)]="formData.comments" required></textarea>
+              <textarea rows="4" formControlName="comments" placeholder="Comments, questions or available dates/times for your personalized demo.*" aria-label="Comments, questions or available dates and times" [class.invalid]="hasError('comments')"></textarea>
+              @if (hasError('comments')) {
+                <span class="dmo-form-error">{{ errorMessage('comments') }}</span>
+              }
             </div>
 
             <!-- Checkbox -->
             <div class="dmo-form-group dmo-checkbox-group">
               <label>
-                <input type="checkbox" name="subscribe" [(ngModel)]="formData.subscribe">
-                Subscribe me to Paycom's email updates.
+                <input type="checkbox" formControlName="subscribe">
+                Subscribe me to Jantek's email updates.
               </label>
             </div>
 
