@@ -1,9 +1,6 @@
-using System.ComponentModel.DataAnnotations;
-using System.Text.Json;
-using Jantek.FormsApi.Data;
 using Jantek.FormsApi.Models;
 using Jantek.FormsApi.Services;
-using Microsoft.Extensions.Options;
+using Jantek.FormsApi.Validation;
 
 namespace Jantek.FormsApi.Endpoints;
 
@@ -13,79 +10,59 @@ public static class FormEndpoints
   {
     var group = app.MapGroup("/forms").RequireRateLimiting("forms");
 
-    group.MapPost("/contact", (ContactRequest request, HttpContext http, FormsDbContext db,
-            IEmailService email, IOptions<EmailOptions> options, ILoggerFactory loggers) =>
-        SubmitAsync("contact", request, options.Value.ContactTo, http, db, email, loggers));
+    group.MapPost("/contact", (ContactRequest request, HttpContext http, IEmailService email, ILoggerFactory logs) =>
+        HandleAsync(request, http, email, logs));
 
-    group.MapPost("/demo", (DemoRequest request, HttpContext http, FormsDbContext db,
-            IEmailService email, IOptions<EmailOptions> options, ILoggerFactory loggers) =>
-        SubmitAsync("demo", request, options.Value.DemoTo, http, db, email, loggers));
+    group.MapPost("/demo", (DemoRequest request, HttpContext http, IEmailService email, ILoggerFactory logs) =>
+        HandleAsync(request, http, email, logs));
 
-    group.MapPost("/rma", (RmaRequest request, HttpContext http, FormsDbContext db,
-            IEmailService email, IOptions<EmailOptions> options, ILoggerFactory loggers) =>
-        SubmitAsync("rma", request, options.Value.RmaTo, http, db, email, loggers));
+    group.MapPost("/rma", (RmaRequest request, HttpContext http, IEmailService email, ILoggerFactory logs) =>
+        HandleAsync(request, http, email, logs));
 
     return app;
   }
 
-  private static async Task<IResult> SubmitAsync<T>(
-      string formType, T request, string recipients, HttpContext http,
-      FormsDbContext db, IEmailService email, ILoggerFactory loggers)
+  private static async Task<IResult> HandleAsync<T>(
+      T request, HttpContext http, IEmailService email, ILoggerFactory logs)
       where T : class, IFormRequest
   {
-    var log = loggers.CreateLogger("FormSubmissions");
-
-    // 1. Honeypot: bots fill the hidden field. Pretend success and store nothing.
+    // Honeypot: bots fill the hidden field. Pretend it worked and send nothing.
     if (!string.IsNullOrWhiteSpace(request.Website))
     {
-      log.LogWarning("Honeypot triggered on {FormType} from {Ip}", formType, http.Connection.RemoteIpAddress);
-      return Results.Ok(new { message = "Thank you." });
+      return Results.Ok(new { success = true });
     }
 
-    // 2. Server-side validation
-    var results = new List<ValidationResult>();
-    if (!Validator.TryValidateObject(request, new ValidationContext(request), results, validateAllProperties: true))
+    var errors = RequestValidator.Validate(request);
+    if (errors.Count > 0)
     {
-      var errors = results
-          .SelectMany(r => (r.MemberNames.Any() ? r.MemberNames : new[] { "" })
-              .Select(member => (Member: member, Message: r.ErrorMessage ?? "Invalid value.")))
-          .GroupBy(x => x.Member)
-          .ToDictionary(g => g.Key, g => g.Select(x => x.Message).ToArray());
-
       return Results.ValidationProblem(errors);
     }
 
-    // 3. Save first, so the lead is never lost even if email fails
-    var submission = new FormSubmission
-    {
-      FormType = formType,
-      SubmittedUtc = DateTime.UtcNow,
-      IpAddress = http.Connection.RemoteIpAddress?.ToString(),
-      SenderEmail = request.Email,
-      PayloadJson = JsonSerializer.Serialize(request),
-    };
-    db.FormSubmissions.Add(submission);
-    await db.SaveChangesAsync();
+    var info = new RequestInfo(
+        PageUrl: Limit(FirstNonEmpty(http.Request.Headers.Referer.ToString(), http.Request.Headers.Origin.ToString())),
+        UserAgent: Limit(http.Request.Headers.UserAgent.ToString()),
+        RemoteIp: http.Connection.RemoteIpAddress?.ToString() ?? "");
 
-    // 4. Email the team
     try
     {
-      var body = request.BuildBody()
-          + $"{Environment.NewLine}{Environment.NewLine}---{Environment.NewLine}"
-          + $"Submission #{submission.Id} | {submission.SubmittedUtc:yyyy-MM-dd HH:mm} UTC | IP {submission.IpAddress}";
-
-      await email.SendAsync(recipients, request.BuildSubject(), body, request.Email, request.GetSenderName());
-      submission.EmailSent = true;
+      await email.SendAsync(request, info);
+      return Results.Ok(new { success = true });
     }
     catch (Exception ex)
     {
-      log.LogError(ex, "Email failed for {FormType} submission {Id}", formType, submission.Id);
-      var message = ex.Message;
-      submission.EmailError = message.Length > 1000 ? message[..1000] : message;
+      // No database, so the log is the only record of a failed send. No visitor data is logged.
+      logs.CreateLogger("Jantek.FormsApi.Forms")
+          .LogError(ex, "Failed to send {Kind} form email (IP {Ip})", request.Kind, info.RemoteIp);
+
+      return Results.Problem(
+          title: "We could not send your message. Please try again or call us at +1 (626) 350-4198.",
+          statusCode: StatusCodes.Status500InternalServerError);
     }
-
-    await db.SaveChangesAsync();
-
-    return Results.Ok(new { message = "Thank you. Your request has been received." });
   }
+
+  private static string FirstNonEmpty(string first, string second) =>
+      string.IsNullOrWhiteSpace(first) ? second : first;
+
+  private static string Limit(string value) =>
+      (value.Length > 500 ? value[..500] : value).Replace('\r', ' ').Replace('\n', ' ');
 }
