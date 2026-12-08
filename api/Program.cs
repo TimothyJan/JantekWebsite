@@ -1,49 +1,54 @@
 using System.Threading.RateLimiting;
-using Jantek.FormsApi.Data;
 using Jantek.FormsApi.Endpoints;
+using Jantek.FormsApi.Options;
 using Jantek.FormsApi.Services;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
+
+const long MaxBodyBytes = 64 * 1024;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Forms are small. Reject anything over 64 KB (Kestrel for local dev, IIS in production).
-builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 65536);
-builder.Services.Configure<IISServerOptions>(o => o.MaxRequestBodySize = 65536);
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
+builder.Services.AddSingleton<IEmailService, EmailService>();
 
-builder.Services.AddProblemDetails();
+// Request size limit (Kestrel for local runs, IISServerOptions for IIS in-process hosting)
+builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = MaxBodyBytes);
+builder.Services.Configure<IISServerOptions>(o => o.MaxRequestBodySize = MaxBodyBytes);
 
-builder.Services.AddDbContext<FormsDbContext>(o =>
-    o.UseSqlServer(builder.Configuration.GetConnectionString("FormsDb")));
-
-builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
-builder.Services.AddScoped<IEmailService, EmailService>();
-
-// Rate limit: 10 submissions per 10 minutes per IP address
+// 10 submissions per 10 minutes per IP
 builder.Services.AddRateLimiter(options =>
 {
   options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-  options.AddPolicy("forms", httpContext =>
+  options.AddPolicy("forms", context =>
       RateLimitPartition.GetFixedWindowLimiter(
-          httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+          context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
           _ => new FixedWindowRateLimiterOptions
           {
             PermitLimit = 10,
             Window = TimeSpan.FromMinutes(10),
-            QueueLimit = 0,
+            QueueLimit = 0
           }));
 });
 
+// Angular dev server (ng serve) runs on another port, so allow it in Development only
+if (builder.Environment.IsDevelopment())
+{
+  builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
+      p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
+}
+
 var app = builder.Build();
 
-app.UseExceptionHandler();
-
-// Lets the same URLs work locally (/api/forms/...) and when hosted in IIS under /api
 app.UsePathBase("/api");
 app.UseRouting();
+
+if (app.Environment.IsDevelopment())
+{
+  app.UseCors();
+}
+
 app.UseRateLimiter();
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/health", () => Results.Ok("ok"));
 app.MapFormEndpoints();
 
 app.Run();
