@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Github\\JantekWebsite\\api\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{ED562DFE-B9EF-5F88-771F-EBF333E4D08F}|api.csproj|c:\\github\\jantekwebsite\\api\\endpoints\\formendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ED562DFE-B9EF-5F88-771F-EBF333E4D08F}|api.csproj|solutionrelative:endpoints\\formendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{ED562DFE-B9EF-5F88-771F-EBF333E4D08F}|api.csproj|c:\\github\\jantekwebsite\\api\\models\\contactrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED562DFE-B9EF-5F88-771F-EBF333E4D08F}|api.csproj|solutionrelative:models\\contactrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED562DFE-B9EF-5F88-771F-EBF333E4D08F}|api.csproj|c:\\github\\jantekwebsite\\api\\models\\iformrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED562DFE-B9EF-5F88-771F-EBF333E4D08F}|api.csproj|solutionrelative:models\\iformrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,14 +35,28 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "FormEndpoints.cs",
-              "DocumentMoniker": "C:\\Github\\JantekWebsite\\api\\Endpoints\\FormEndpoints.cs",
-              "RelativeDocumentMoniker": "Endpoints\\FormEndpoints.cs",
-              "ToolTip": "C:\\Github\\JantekWebsite\\api\\Endpoints\\FormEndpoints.cs",
-              "RelativeToolTip": "Endpoints\\FormEndpoints.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "ContactRequest.cs",
+              "DocumentMoniker": "C:\\Github\\JantekWebsite\\api\\Models\\ContactRequest.cs",
+              "RelativeDocumentMoniker": "Models\\ContactRequest.cs",
+              "ToolTip": "C:\\Github\\JantekWebsite\\api\\Models\\ContactRequest.cs",
+              "RelativeToolTip": "Models\\ContactRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T20:34:58.279Z",
+              "WhenOpened": "2026-12-08T20:37:10.475Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IFormRequest.cs",
+              "DocumentMoniker": "C:\\Github\\JantekWebsite\\api\\Models\\IFormRequest.cs",
+              "RelativeDocumentMoniker": "Models\\IFormRequest.cs",
+              "ToolTip": "C:\\Github\\JantekWebsite\\api\\Models\\IFormRequest.cs",
+              "RelativeToolTip": "Models\\IFormRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T20:37:01.729Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

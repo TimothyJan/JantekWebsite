@@ -1,6 +1,5 @@
 using Jantek.FormsApi.Services;
 using Jantek.FormsApi.Validation;
-using MimeKit;
 using System.ComponentModel.DataAnnotations;
 
 namespace Jantek.FormsApi.Models;
