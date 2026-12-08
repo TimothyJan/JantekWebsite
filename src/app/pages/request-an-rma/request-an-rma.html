@@ -42,50 +42,64 @@
 
                 <div class="elementor-element elementor-widget elementor-widget-form rma-form-container">
                     <div class="elementor-widget-container">
-                        <form (ngSubmit)="onSubmit(rmaForm)" #rmaForm="ngForm" class="elementor-form">
+                        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="elementor-form" novalidate>
                             <div class="form-row">
                                 <!-- Name -->
                                 <div class="form-group col-50">
-                                    <label>Name *</label>
-                                    <input type="text" name="name" ngModel required placeholder="Name *" class="form-control">
+                                    <label for="rmaName">Name *</label>
+                                    <input id="rmaName" type="text" formControlName="name" placeholder="Name *" class="form-control" autocomplete="name" [class.invalid]="hasError('name')">
+                                    @if (hasError('name')) {
+                                        <span class="form-error">{{ errorMessage('name') }}</span>
+                                    }
                                 </div>
                                 <!-- Company -->
                                 <div class="form-group col-50">
-                                    <label>Company *</label>
-                                    <input type="text" name="company" ngModel required placeholder="Company *" class="form-control">
+                                    <label for="rmaCompany">Company *</label>
+                                    <input id="rmaCompany" type="text" formControlName="company" placeholder="Company *" class="form-control" autocomplete="organization" [class.invalid]="hasError('company')">
+                                    @if (hasError('company')) {
+                                        <span class="form-error">{{ errorMessage('company') }}</span>
+                                    }
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <!-- Address -->
                                 <div class="form-group col-100">
-                                    <label>Address *</label>
-                                    <input type="text" name="address" ngModel required placeholder="Address *" class="form-control">
+                                    <label for="rmaAddress">Address *</label>
+                                    <input id="rmaAddress" type="text" formControlName="address" placeholder="Address *" class="form-control" autocomplete="street-address" [class.invalid]="hasError('address')">
+                                    @if (hasError('address')) {
+                                        <span class="form-error">{{ errorMessage('address') }}</span>
+                                    }
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <!-- City -->
                                 <div class="form-group col-50">
-                                    <label>City *</label>
-                                    <input type="text" name="city" ngModel required placeholder="City *" class="form-control">
+                                    <label for="rmaCity">City *</label>
+                                    <input id="rmaCity" type="text" formControlName="city" placeholder="City *" class="form-control" autocomplete="address-level2" [class.invalid]="hasError('city')">
+                                    @if (hasError('city')) {
+                                        <span class="form-error">{{ errorMessage('city') }}</span>
+                                    }
                                 </div>
                                 <!-- State/Province -->
                                 <div class="form-group col-50">
-                                    <label>State/Province *</label>
-                                    <input type="text" name="state" ngModel required placeholder="State/Province *" class="form-control">
+                                    <label for="rmaState">State/Province *</label>
+                                    <input id="rmaState" type="text" formControlName="state" placeholder="State/Province *" class="form-control" autocomplete="address-level1" [class.invalid]="hasError('state')">
+                                    @if (hasError('state')) {
+                                        <span class="form-error">{{ errorMessage('state') }}</span>
+                                    }
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <!-- Country -->
                                 <div class="form-group col-100">
-                                    <label>Country *</label>
-                                    <select name="country" ngModel required class="form-control">
-                                        <option value="United States" selected>United States</option>
-                                        <option value="Canada">Canada</option>
-                                        <option value="Mexico">Mexico</option>
-                                        <option value="Other">Other</option>
+                                    <label for="rmaCountry">Country *</label>
+                                    <select id="rmaCountry" formControlName="country" class="form-control" autocomplete="country-name">
+                                        @for (option of countries; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
@@ -93,35 +107,42 @@
                             <div class="form-row">
                                 <!-- Phone -->
                                 <div class="form-group col-50">
-                                    <label>Phone</label>
-                                    <input type="text" name="phone" ngModel placeholder="Phone *" class="form-control">
+                                    <label for="rmaPhone">Phone</label>
+                                    <input id="rmaPhone" type="tel" formControlName="phone" placeholder="Phone" class="form-control" autocomplete="tel" [class.invalid]="hasError('phone')">
+                                    @if (hasError('phone')) {
+                                        <span class="form-error">{{ errorMessage('phone') }}</span>
+                                    }
                                 </div>
                                 <!-- Fax -->
                                 <div class="form-group col-50">
-                                    <label>Fax</label>
-                                    <input type="text" name="fax" ngModel placeholder="Fax *" class="form-control">
+                                    <label for="rmaFax">Fax</label>
+                                    <input id="rmaFax" type="tel" formControlName="fax" placeholder="Fax" class="form-control" [class.invalid]="hasError('fax')">
+                                    @if (hasError('fax')) {
+                                        <span class="form-error">{{ errorMessage('fax') }}</span>
+                                    }
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <!-- Email -->
                                 <div class="form-group col-100">
-                                    <label>Email *</label>
-                                    <input type="email" name="email" ngModel required placeholder="Email" class="form-control">
+                                    <label for="rmaEmail">Email *</label>
+                                    <input id="rmaEmail" type="email" formControlName="email" placeholder="Email *" class="form-control" autocomplete="email" [class.invalid]="hasError('email')">
+                                    @if (hasError('email')) {
+                                        <span class="form-error">{{ errorMessage('email') }}</span>
+                                    }
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <!-- Best Describes You -->
                                 <div class="form-group col-100">
-                                    <label>What best describes you?</label>
-                                    <select name="describe" ngModel class="form-control">
+                                    <label for="rmaDescribe">What best describes you?</label>
+                                    <select id="rmaDescribe" formControlName="describe" class="form-control">
                                         <option value="">-- Please Select --</option>
-                                        <option value="End User">End User</option>
-                                        <option value="Dealer">Dealer</option>
-                                        <option value="Systems Integrator">Systems Integrator</option>
-                                        <option value="Value Added Reseller">Value Added Reseller</option>
-                                        <option value="Distributor">Distributor</option>
+                                        @for (option of describeOptions; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
@@ -129,22 +150,20 @@
                             <div class="form-row">
                                 <!-- Terminal Type -->
                                 <div class="form-group col-50">
-                                    <label>Terminal Type</label>
-                                    <select name="terminalType" ngModel class="form-control">
-                                        <option value="JTA-50PC">JTA-50PC</option>
-                                        <option value="JTA-100PC">JTA-100PC</option>
-                                        <option value="JTA-150 FaceScan">JTA-150 FaceScan</option>
-                                        <option value="JTA-250PC">JTA-250PC</option>
-                                        <option value="Fingerprint Reader">Fingerprint Reader</option>
+                                    <label for="rmaTerminalType">Terminal Type</label>
+                                    <select id="rmaTerminalType" formControlName="terminalType" class="form-control">
+                                        @for (option of terminalTypes; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
                                     </select>
                                 </div>
                                 <!-- Connection Type -->
                                 <div class="form-group col-50">
-                                    <label>Connection Type</label>
-                                    <select name="connectionType" ngModel class="form-control" multiple size="3">
-                                        <option value="Direct Connect (RS232)">Direct Connect (RS232)</option>
-                                        <option value="Ethernet (TCP/IP)">Ethernet (TCP/IP)</option>
-                                        <option value="Modem">Modem</option>
+                                    <label for="rmaConnectionType">Connection Type</label>
+                                    <select id="rmaConnectionType" formControlName="connectionType" class="form-control">
+                                        @for (option of connectionTypes; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
@@ -152,16 +171,19 @@
                             <div class="form-row">
                                 <!-- External Devices -->
                                 <div class="form-group col-50">
-                                    <label>External Devices attached to reader</label>
-                                    <input type="text" name="externalDevices" ngModel class="form-control">
+                                    <label for="rmaExternalDevices">External Devices attached to reader</label>
+                                    <input id="rmaExternalDevices" type="text" formControlName="externalDevices" class="form-control" [class.invalid]="hasError('externalDevices')">
+                                    @if (hasError('externalDevices')) {
+                                        <span class="form-error">{{ errorMessage('externalDevices') }}</span>
+                                    }
                                 </div>
                                 <!-- Software Version -->
                                 <div class="form-group col-50">
-                                    <label>Software Version</label>
-                                    <select name="softwareVersion" ngModel required class="form-control">
-                                        <option value="JTA Jupiter 8.2 or earlier">JTA Jupiter 8.2 or earlier</option>
-                                        <option value="JTA Jupiter 8.31">JTA Jupiter 8.31</option>
-                                        <option value="JTA Jupiter 9.0">JTA Jupiter 9.0</option>
+                                    <label for="rmaSoftwareVersion">Software Version</label>
+                                    <select id="rmaSoftwareVersion" formControlName="softwareVersion" class="form-control">
+                                        @for (option of softwareVersions; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
@@ -169,35 +191,42 @@
                             <div class="form-row">
                                 <!-- Reproduce Error -->
                                 <div class="form-group col-50">
-                                    <label>Can you reproduce the error?</label>
-                                    <select name="reproduceError" ngModel class="form-control">
-                                        <option value="Yes">Yes</option>
-                                        <option value="No">No</option>
+                                    <label for="rmaReproduceError">Can you reproduce the error?</label>
+                                    <select id="rmaReproduceError" formControlName="reproduceError" class="form-control">
+                                        @for (option of yesNoOptions; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
                                     </select>
                                 </div>
                                 <!-- If So, How -->
                                 <div class="form-group col-50">
-                                    <label>If so, How?</label>
-                                    <input type="text" name="how" ngModel placeholder="If so, How?" class="form-control">
+                                    <label for="rmaHow">If so, How?</label>
+                                    <input id="rmaHow" type="text" formControlName="how" placeholder="If so, How?" class="form-control" [class.invalid]="hasError('how')">
+                                    @if (hasError('how')) {
+                                        <span class="form-error">{{ errorMessage('how') }}</span>
+                                    }
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <!-- Problem Description -->
                                 <div class="form-group col-100">
-                                    <label>Problem Description and Notes: (Please be as descriptive as possible)</label>
-                                    <textarea name="problemDescription" ngModel required rows="4" class="form-control"></textarea>
+                                    <label for="rmaProblem">Problem Description and Notes: (Please be as descriptive as possible) *</label>
+                                    <textarea id="rmaProblem" formControlName="problemDescription" rows="4" class="form-control" [class.invalid]="hasError('problemDescription')"></textarea>
+                                    @if (hasError('problemDescription')) {
+                                        <span class="form-error">{{ errorMessage('problemDescription') }}</span>
+                                    }
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <!-- Preferred Contact -->
                                 <div class="form-group col-100">
-                                    <label>How would you prefer to be contacted?</label>
-                                    <select name="preferredContact" ngModel class="form-control">
-                                        <option value="Phone">Phone</option>
-                                        <option value="Email">Email</option>
-                                        <option value="Postal Mail">Postal Mail</option>
+                                    <label for="rmaPreferredContact">How would you prefer to be contacted?</label>
+                                    <select id="rmaPreferredContact" formControlName="preferredContact" class="form-control">
+                                        @for (option of contactPreferences; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
