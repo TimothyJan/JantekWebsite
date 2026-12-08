@@ -196,12 +196,13 @@
     color: #16AAF0;
 }
 
-/* Dummy Form Card */
+/* Form Card */
 .form-card {
     background-color: #ffffff;
     border-radius: 10px;
     padding: 25px 20px;
     box-shadow: 5px 5px 30px rgba(0, 0, 0, 0.1);
+    scroll-margin-top: 20px; /* keeps the card top visible when a step change scrolls to it */
 }
 
 .form-card .form-incomplete-note {
@@ -252,6 +253,7 @@
     color: #bbbbbb;
 }
 
+/* Current step: orange circle, dark label */
 .form-step.active .step-circle {
     background-color: #F35325;
     border-color: #F35325;
@@ -259,7 +261,17 @@
 }
 
 .form-step.active .step-label {
-    color: #F35325;
+    color: #000000;
+}
+
+/* Completed step: blue outline, label hidden (matches the design) */
+.form-step.done .step-circle {
+    border-color: #16AAF0;
+    color: #16AAF0;
+}
+
+.form-step.done .step-label {
+    visibility: hidden;
 }
 
 .step-line {
@@ -269,6 +281,29 @@
     background-color: #cfcfcf;
 }
 
+.step-line.done {
+    background-color: #16AAF0;
+}
+
+/* Intro text, questions and notes inside the form */
+.form-card .form-intro,
+.form-card .form-question,
+.form-card .form-note {
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #333;
+    margin: 0 0 10px 0;
+}
+
+.form-card .form-question {
+    margin-top: 14px;
+}
+
+.form-card .form-note {
+    margin-top: 14px;
+}
+
 /* Form fields */
 .form-row {
     display: flex;
@@ -276,8 +311,17 @@
     margin-bottom: 10px;
 }
 
-.form-input {
+.form-field {
     flex: 1;
+    min-width: 0;
+}
+
+.form-field-salutation {
+    flex: 0 0 70px;
+}
+
+.form-input {
+    width: 100%;
     min-width: 0;
     box-sizing: border-box;
     padding: 8px 12px;
@@ -295,8 +339,17 @@
     box-shadow: 0 0 0 2px rgba(49, 98, 201, 0.15);
 }
 
-.form-salutation {
-    flex: 0 0 70px;
+.form-input.invalid {
+    border-color: #d93025;
+}
+
+.form-error {
+    display: block;
+    margin: 3px 0 0 12px;
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #d93025;
 }
 
 .form-textarea {
@@ -304,12 +357,44 @@
     min-height: 90px;
 }
 
-.form-next-btn {
-    width: 100%;
+/* Checkbox groups */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 12px;
+}
+
+.check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+}
+
+.check-item input {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Buttons */
+.form-button-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.form-next-btn,
+.form-prev-btn {
+    flex: 1;
     padding: 9px 0;
     border: none;
     border-radius: 18px;
-    background-color: #3162C9;
     color: #ffffff;
     font-family: "Exo 2", sans-serif;
     font-size: 12px;
@@ -320,8 +405,20 @@
     transition: background-color 0.3s;
 }
 
+.form-next-btn {
+    background-color: #3162C9;
+}
+
 .form-next-btn:hover {
     background-color: #16AAF0;
+}
+
+.form-prev-btn {
+    background-color: #F35325;
+}
+
+.form-prev-btn:hover {
+    background-color: #d9441a;
 }
 
 /* Form Placeholder */

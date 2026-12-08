@@ -71,7 +71,7 @@
     </div>
 </section>
 
-<!-- Main Content: Contact Info & Form Placeholder -->
+<!-- Main Content: Contact Info & Form -->
 <section class="elementor-section elementor-top-section elementor-element elementor-element-8a32a3b elementor-section-boxed main-contact-section">
     <div class="elementor-container elementor-column-gap-default">
 
@@ -131,70 +131,308 @@
             </div>
         </div>
 
-        <!-- Right Column: Dummy Form (backend not built yet) -->
+        <!-- Right Column: Multi-step Form (backend not built yet) -->
         <div class="elementor-column elementor-col-50 form-col">
-            <div class="form-card">
+            <div class="form-card" #formCard>
                 <p class="form-incomplete-note">INCOMPLETE - IN PROGRESS, NEED TO MAKE BACKEND</p>
 
-                <!-- Step indicator (static for now) -->
+                <!-- Step indicator -->
                 <div class="form-steps">
-                    <div class="form-step active"><span class="step-circle">1</span><span class="step-label">Basic Info</span></div>
-                    <span class="step-line"></span>
-                    <div class="form-step"><span class="step-circle">2</span><span class="step-label">Time &amp; Attendance</span></div>
-                    <span class="step-line"></span>
-                    <div class="form-step"><span class="step-circle">3</span><span class="step-label">Access Control</span></div>
+                    <div class="form-step" [class.active]="step() === 1" [class.done]="step() > 1">
+                        <span class="step-circle">1</span><span class="step-label">Basic Info</span>
+                    </div>
+                    <span class="step-line" [class.done]="step() > 1"></span>
+                    <div class="form-step" [class.active]="step() === 2" [class.done]="step() > 2">
+                        <span class="step-circle">2</span><span class="step-label">Time &amp; Attendance</span>
+                    </div>
+                    <span class="step-line" [class.done]="step() > 2"></span>
+                    <div class="form-step" [class.active]="step() === 3">
+                        <span class="step-circle">3</span><span class="step-label">Access Control</span>
+                    </div>
                 </div>
 
-                <form class="dummy-form" novalidate>
-                    <div class="form-row">
-                        <select class="form-input form-salutation" aria-label="Salutation">
-                            <option>Mr.</option>
-                            <option>Mrs.</option>
-                            <option>Ms.</option>
-                            <option>Dr.</option>
-                        </select>
-                        <input class="form-input" type="text" placeholder="Name *" aria-label="Name">
-                    </div>
-                    <div class="form-row">
-                        <input class="form-input" type="text" placeholder="Title" aria-label="Title">
-                    </div>
-                    <div class="form-row">
-                        <input class="form-input" type="text" placeholder="Company *" aria-label="Company">
-                    </div>
-                    <div class="form-row">
-                        <textarea class="form-input form-textarea" rows="4" placeholder="Address" aria-label="Address"></textarea>
-                    </div>
-                    <div class="form-row">
-                        <input class="form-input" type="text" placeholder="City" aria-label="City">
-                    </div>
-                    <div class="form-row">
-                        <input class="form-input" type="text" placeholder="State/Province" aria-label="State or Province">
-                        <input class="form-input" type="text" placeholder="Zip/Postal Code" aria-label="Zip or Postal Code">
-                    </div>
-                    <div class="form-row">
-                        <select class="form-input" aria-label="Country">
-                            <option>United States</option>
-                            <option>Canada</option>
-                            <option>Mexico</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div class="form-row">
-                        <input class="form-input" type="tel" placeholder="Phone" aria-label="Phone">
-                        <input class="form-input" type="tel" placeholder="Fax" aria-label="Fax">
-                    </div>
-                    <div class="form-row">
-                        <input class="form-input" type="email" placeholder="Email *" aria-label="Email">
-                    </div>
-                    <div class="form-row">
-                        <select class="form-input" aria-label="What best describes you?">
-                            <option>-- What best describes you? Please Select --</option>
-                            <option>End User</option>
-                            <option>Dealer / Reseller</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <button type="button" class="form-next-btn">Next</button>
+                <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+                    <!-- ===================== STEP 1: BASIC INFO ===================== -->
+                    @if (step() === 1) {
+                        <div formGroupName="basicInfo">
+                            <div class="form-row">
+                                <div class="form-field form-field-salutation">
+                                    <select class="form-input" formControlName="salutation" aria-label="Salutation">
+                                        @for (option of salutations; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <input class="form-input" type="text" formControlName="name" placeholder="Name *" aria-label="Name" autocomplete="name" [class.invalid]="hasError('basicInfo.name')">
+                                    @if (hasError('basicInfo.name')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.name') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" formControlName="title" placeholder="Title" aria-label="Title" autocomplete="organization-title" [class.invalid]="hasError('basicInfo.title')">
+                                    @if (hasError('basicInfo.title')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.title') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" formControlName="company" placeholder="Company *" aria-label="Company" autocomplete="organization" [class.invalid]="hasError('basicInfo.company')">
+                                    @if (hasError('basicInfo.company')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.company') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <textarea class="form-input form-textarea" rows="4" formControlName="address" placeholder="Address" aria-label="Address" autocomplete="street-address" [class.invalid]="hasError('basicInfo.address')"></textarea>
+                                    @if (hasError('basicInfo.address')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.address') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" formControlName="city" placeholder="City" aria-label="City" autocomplete="address-level2" [class.invalid]="hasError('basicInfo.city')">
+                                    @if (hasError('basicInfo.city')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.city') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" formControlName="state" placeholder="State/Province" aria-label="State or Province" autocomplete="address-level1" [class.invalid]="hasError('basicInfo.state')">
+                                    @if (hasError('basicInfo.state')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.state') }}</span>
+                                    }
+                                </div>
+                                <div class="form-field">
+                                    <input class="form-input" type="text" formControlName="zip" placeholder="Zip/Postal Code" aria-label="Zip or Postal Code" autocomplete="postal-code" [class.invalid]="hasError('basicInfo.zip')">
+                                    @if (hasError('basicInfo.zip')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.zip') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="country" aria-label="Country" autocomplete="country-name">
+                                        @for (option of countries; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="tel" formControlName="phone" placeholder="Phone" aria-label="Phone" autocomplete="tel" [class.invalid]="hasError('basicInfo.phone')">
+                                    @if (hasError('basicInfo.phone')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.phone') }}</span>
+                                    }
+                                </div>
+                                <div class="form-field">
+                                    <input class="form-input" type="tel" formControlName="fax" placeholder="Fax" aria-label="Fax" [class.invalid]="hasError('basicInfo.fax')">
+                                    @if (hasError('basicInfo.fax')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.fax') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="email" formControlName="email" placeholder="Email *" aria-label="Email" autocomplete="email" [class.invalid]="hasError('basicInfo.email')">
+                                    @if (hasError('basicInfo.email')) {
+                                        <span class="form-error">{{ errorMessage('basicInfo.email') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="describes" aria-label="What best describes you?">
+                                        <option value="">-- What best describes you? Please Select --</option>
+                                        @for (option of describeOptions; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-button-row">
+                            <button type="submit" class="form-next-btn">Next</button>
+                        </div>
+                    }
+
+                    <!-- ===================== STEP 2: TIME & ATTENDANCE ===================== -->
+                    @if (step() === 2) {
+                        <div formGroupName="timeAttendance">
+                            <p class="form-intro">Please tell us about your Time and Attendance needs:</p>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" inputmode="numeric" formControlName="employees" placeholder="How many employees do you want to monitor?" aria-label="How many employees do you want to monitor?" [class.invalid]="hasError('timeAttendance.employees')">
+                                    @if (hasError('timeAttendance.employees')) {
+                                        <span class="form-error">{{ errorMessage('timeAttendance.employees') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" formControlName="payrollProvider" placeholder="Which payroll company or software program are you using?" aria-label="Which payroll company or software program are you using?" [class.invalid]="hasError('timeAttendance.payrollProvider')">
+                                    @if (hasError('timeAttendance.payrollProvider')) {
+                                        <span class="form-error">{{ errorMessage('timeAttendance.payrollProvider') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" inputmode="numeric" formControlName="timeClocks" placeholder="How many time clocks are you looking for?" aria-label="How many time clocks are you looking for?" [class.invalid]="hasError('timeAttendance.timeClocks')">
+                                    @if (hasError('timeAttendance.timeClocks')) {
+                                        <span class="form-error">{{ errorMessage('timeAttendance.timeClocks') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" inputmode="numeric" formControlName="sites" placeholder="How many sites/locations do you have?" aria-label="How many sites/locations do you have?" [class.invalid]="hasError('timeAttendance.sites')">
+                                    @if (hasError('timeAttendance.sites')) {
+                                        <span class="form-error">{{ errorMessage('timeAttendance.sites') }}</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <p class="form-question">What type of data collection devices do you plan to use?</p>
+                            <div class="checkbox-group" formGroupName="devices">
+                                @for (device of devices; track device) {
+                                    <label class="check-item"><input type="checkbox" [formControlName]="device"> {{ device }}</label>
+                                }
+                            </div>
+
+                            <p class="form-note">Note: If you are planning to use existing badges for a proximity reader, please provide information about brand of proximity access badges (e.g. HID) in the Notes/Comment area at the end of this form.</p>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" inputmode="numeric" formControlName="softwareUsers" placeholder="Number of users that would need to access the time &amp; attendance software application?" aria-label="Number of users that would need to access the time and attendance software application?" [class.invalid]="hasError('timeAttendance.softwareUsers')">
+                                    @if (hasError('timeAttendance.softwareUsers')) {
+                                        <span class="form-error">{{ errorMessage('timeAttendance.softwareUsers') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="payPeriod" aria-label="What is your company's pay period?">
+                                        <option value="">--What is your company's pay period? Please Select --</option>
+                                        @for (option of payPeriods; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="sqlServer" aria-label="Which SQL server do you use?">
+                                        <option value="">--Which SQL server do you use? Please Select --</option>
+                                        @for (option of sqlServers; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="sqlPlatform" aria-label="What platform is the SQL server on?">
+                                        <option value="">--What platform is the SQL server on? Please Select --</option>
+                                        @for (option of sqlPlatforms; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-button-row">
+                            <button type="button" class="form-prev-btn" (click)="previous()">Previous</button>
+                            <button type="submit" class="form-next-btn">Next</button>
+                        </div>
+                    }
+
+                    <!-- ===================== STEP 3: ACCESS CONTROL ===================== -->
+                    @if (step() === 3) {
+                        <div formGroupName="accessControl">
+                            <p class="form-intro">Please tell us about your Access Control needs:</p>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" inputmode="numeric" formControlName="doors" placeholder="How many doors do you want to control?" aria-label="How many doors do you want to control?" [class.invalid]="hasError('accessControl.doors')">
+                                    @if (hasError('accessControl.doors')) {
+                                        <span class="form-error">{{ errorMessage('accessControl.doors') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="doorLocation" aria-label="Are these doors inside or outside?">
+                                        <option value="">-- Are these doors inside or outside? Please Select --</option>
+                                        @for (option of doorLocations; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <input class="form-input" type="text" inputmode="numeric" formControlName="cardUsers" placeholder="How many employees (or card users) do you want to monitor?" aria-label="How many employees (or card users) do you want to monitor?" [class.invalid]="hasError('accessControl.cardUsers')">
+                                    @if (hasError('accessControl.cardUsers')) {
+                                        <span class="form-error">{{ errorMessage('accessControl.cardUsers') }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="systemType" aria-label="Do you want a PC-based (control from a PC) or stand-alone system?">
+                                        <option value="">-- Do you want a PC-based (control from a PC) or stand-alone system? Please Select --</option>
+                                        @for (option of systemTypes; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <p class="form-question">Which markets best describe your application?</p>
+                            <div class="checkbox-group" formGroupName="markets">
+                                @for (market of markets; track market) {
+                                    <label class="check-item"><input type="checkbox" [formControlName]="market"> {{ market }}</label>
+                                }
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <select class="form-input" formControlName="contactPreference" aria-label="How would you prefer to be contacted?">
+                                        <option value="">-- How would you prefer to be contacted? Please Select --</option>
+                                        @for (option of contactPreferences; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <textarea class="form-input form-textarea" rows="4" formControlName="notes" placeholder="Notes/Comments" aria-label="Notes or comments" [class.invalid]="hasError('accessControl.notes')"></textarea>
+                                    @if (hasError('accessControl.notes')) {
+                                        <span class="form-error">{{ errorMessage('accessControl.notes') }}</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-button-row">
+                            <button type="button" class="form-prev-btn" (click)="previous()">Previous</button>
+                            <button type="submit" class="form-next-btn">Send</button>
+                        </div>
+                    }
+
                 </form>
             </div>
         </div>
