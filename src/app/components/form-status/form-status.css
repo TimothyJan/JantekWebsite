@@ -1,0 +1,35 @@
+/* ==========================================================================
+   FORM STATUS MESSAGE (sending / success / error)
+   ========================================================================== */
+
+/* 1. Main Content Section */
+:host {
+    display: block;
+}
+
+.form-status {
+    margin: 0 0 16px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.form-status-sending {
+    background-color: #eef6fd;
+    border: 1px solid #16AAF0;
+    color: #3162C9;
+}
+
+.form-status-success {
+    background-color: #eef8e6;
+    border: 1px solid #81BC06;
+    color: #3f6b00;
+}
+
+.form-status-error {
+    background-color: #fdecea;
+    border: 1px solid #d93025;
+    color: #a1261b;
+}

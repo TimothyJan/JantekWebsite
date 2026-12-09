@@ -1,0 +1,11 @@
+@switch (state()) {
+  @case ('sending') {
+    <div class="form-status form-status-sending" role="status">Sending your message&hellip;</div>
+  }
+  @case ('success') {
+    <div class="form-status form-status-success" role="status">{{ successMessage() }}</div>
+  }
+  @case ('error') {
+    <div class="form-status form-status-error" role="alert">{{ errorMessage() }}</div>
+  }
+}
