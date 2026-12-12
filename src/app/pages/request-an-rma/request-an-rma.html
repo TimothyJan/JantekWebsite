@@ -32,17 +32,28 @@
         <div class="elementor-column elementor-col-100">
             <div class="elementor-widget-wrap elementor-element-populated">
 
-                <h3>INCOMPLETE- IN PROGRESS, NEED TO MAKE BACKEND</h3>
-
                 <div class="elementor-element elementor-widget elementor-widget-text-editor rma-intro-text">
                     <div class="elementor-widget-container">
                         <p>Fill out the form below as completely as possible to send an email to JANTEK ELECTRONICS requesting an RMA #. Please only use this form for problems pertaining to a hardware failure. If possible include copies of problem reports, texts of error messages, and any relevant details pertaining to your clock's malfunction. Should you need to send attachments, please use our <a href="mailto:support@jantek.com">support@jantek.com</a> email address. If you purchased your system from a dealer, please contact your dealer's representative with any questions.</p>
                     </div>
                 </div>
 
-                <div class="elementor-element elementor-widget elementor-widget-form rma-form-container">
+                <div class="elementor-element elementor-widget elementor-widget-form rma-form-container" #formContainer>
                     <div class="elementor-widget-container">
+
+                        <!-- Sending / success / error message -->
+                        <app-form-status
+                            [state]="status()"
+                            [errorMessage]="errorText()"
+                            successMessage="Thank you! Your RMA request has been sent. We will contact you shortly with your RMA number." />
+
                         <form [formGroup]="form" (ngSubmit)="onSubmit()" class="elementor-form" novalidate>
+
+                            <!-- Honeypot: hidden from people, bots fill it in -->
+                            <div aria-hidden="true" style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;">
+                                <label>Leave this field empty <input type="text" formControlName="website" tabindex="-1" autocomplete="off"></label>
+                            </div>
+
                             <div class="form-row">
                                 <!-- Name -->
                                 <div class="form-group col-50">
@@ -232,8 +243,8 @@
                             </div>
 
                             <div class="form-row submit-row">
-                                <button type="submit" class="submit-btn">
-                                    SEND EMAIL &rarr;
+                                <button type="submit" class="submit-btn" [disabled]="status() === 'sending'">
+                                    {{ status() === 'sending' ? 'SENDING…' : 'SEND EMAIL →' }}
                                 </button>
                             </div>
                         </form>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -6,6 +6,8 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { FormStatus } from '../../components/form-status/form-status';
+import { FormsApi, type SubmitState } from '../../services/forms-api';
 
 const COUNTRIES = ['United States', 'Canada', 'Mexico', 'Other'] as const;
 
@@ -63,12 +65,20 @@ const PATTERN_MESSAGES: Record<string, string> = {
 @Component({
   selector: 'app-request-an-rma',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, FormStatus],
   templateUrl: './request-an-rma.html',
   styleUrl: './request-an-rma.css',
 })
 export class RequestAnRma {
   private readonly fb = inject(FormBuilder);
+  private readonly api = inject(FormsApi);
+
+  /** The form container, used to scroll to the status message after sending. */
+  private readonly formContainer = viewChild<ElementRef<HTMLElement>>('formContainer');
+
+  /** Submit progress and the message shown when a send fails. */
+  readonly status = signal<SubmitState>('idle');
+  readonly errorText = signal('');
 
   // Options used by the template
   readonly countries = COUNTRIES;
@@ -80,6 +90,8 @@ export class RequestAnRma {
   readonly contactPreferences = CONTACT_PREFERENCES;
 
   readonly form = this.fb.nonNullable.group({
+    /** Honeypot. Hidden from people; bots fill it in and the API drops the message. */
+    website: [''],
     name: ['', [notBlank, Validators.maxLength(100)]],
     company: ['', [notBlank, Validators.maxLength(150)]],
     address: ['', [notBlank, Validators.maxLength(300)]],
@@ -123,7 +135,11 @@ export class RequestAnRma {
     return 'Invalid value.';
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
+    if (this.status() === 'sending') {
+      return;
+    }
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -132,27 +148,36 @@ export class RequestAnRma {
     const value = this.form.getRawValue();
     const text = (v: string) => v.trim();
 
-    // TODO: send to the backend API once it is built
-    console.log('RMA form object:', {
-      name: text(value.name),
-      company: text(value.company),
-      address: text(value.address),
-      city: text(value.city),
-      state: text(value.state),
-      country: value.country,
-      phone: text(value.phone),
-      fax: text(value.fax),
-      email: text(value.email),
-      describe: value.describe,
-      terminalType: value.terminalType,
-      connectionType: value.connectionType,
-      externalDevices: text(value.externalDevices),
-      softwareVersion: value.softwareVersion,
-      reproduceError: value.reproduceError,
-      how: text(value.how),
-      problemDescription: text(value.problemDescription),
-      preferredContact: value.preferredContact,
-      submittedAt: new Date().toISOString(),
-    });
+    this.status.set('sending');
+    try {
+      await this.api.submit('rma', {
+        website: value.website,
+        name: text(value.name),
+        company: text(value.company),
+        address: text(value.address),
+        city: text(value.city),
+        state: text(value.state),
+        country: value.country,
+        phone: text(value.phone),
+        fax: text(value.fax),
+        email: text(value.email),
+        describe: value.describe,
+        terminalType: value.terminalType,
+        connectionType: value.connectionType,
+        externalDevices: text(value.externalDevices),
+        softwareVersion: value.softwareVersion,
+        reproduceError: value.reproduceError,
+        how: text(value.how),
+        problemDescription: text(value.problemDescription),
+        preferredContact: value.preferredContact,
+      });
+      this.form.reset();
+      this.status.set('success');
+    } catch (error) {
+      this.errorText.set(this.api.errorMessage(error));
+      this.status.set('error');
+    }
+
+    this.formContainer()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
