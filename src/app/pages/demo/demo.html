@@ -37,11 +37,21 @@
 
       <!-- Right Column: Form -->
       <div class="dmo-form-col">
-        <div class="dmo-form-card">
-          <h3 class="dmo-form-title">INCOMPLETE- IN PROGRESS, NEED TO MAKE BACKEND</h3>
+        <div class="dmo-form-card" #formCard>
           <h3 class="dmo-form-title">Request a personalized demo</h3>
 
           <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dmo-form" novalidate>
+
+            <!-- Sending / success / error message -->
+            <app-form-status
+              [state]="status()"
+              [errorMessage]="errorText()"
+              successMessage="Thank you! Your demo request has been sent. We will contact you shortly to schedule your demo." />
+
+            <!-- Honeypot: hidden from people, bots fill it in -->
+            <div aria-hidden="true" style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;">
+              <label>Leave this field empty <input type="text" formControlName="website" tabindex="-1" autocomplete="off"></label>
+            </div>
 
             <!-- Radio -->
             <div class="dmo-form-group">
@@ -140,7 +150,9 @@
 
             <!-- Submit -->
             <div class="dmo-form-submit">
-              <button type="submit" class="dmo-btn dmo-btn-blue">Request meeting</button>
+              <button type="submit" class="dmo-btn dmo-btn-blue" [disabled]="status() === 'sending'">
+                {{ status() === 'sending' ? 'Sending…' : 'Request meeting' }}
+              </button>
             </div>
 
           </form>
