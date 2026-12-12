@@ -9,6 +9,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { FormStatus } from '../../components/form-status/form-status';
+import { FormsApi, type SubmitState } from '../../services/forms-api';
 
 // ---------------------------------------------------------------------------
 // Dropdown and checkbox options
@@ -133,18 +135,23 @@ const PATTERN_MESSAGES: Record<string, string> = {
 @Component({
   selector: 'app-contact-us',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, FormStatus],
   templateUrl: './contact-us.html',
   styleUrl: './contact-us.css',
 })
 export class ContactUs {
   private readonly fb = inject(FormBuilder);
+  private readonly api = inject(FormsApi);
 
   /** The form card, used to scroll back to the top of the form when the step changes. */
   private readonly formCard = viewChild<ElementRef<HTMLElement>>('formCard');
 
   /** Current step: 1 = Basic Info, 2 = Time & Attendance, 3 = Access Control. */
   readonly step = signal(1);
+
+  /** Submit progress and the message shown when a send fails. */
+  readonly status = signal<SubmitState>('idle');
+  readonly errorText = signal('');
 
   // Options used by the template
   readonly salutations = SALUTATIONS;
@@ -160,6 +167,8 @@ export class ContactUs {
   readonly contactPreferences = CONTACT_PREFERENCES;
 
   readonly form = this.fb.nonNullable.group({
+    /** Honeypot. Hidden from people; bots fill it in and the API drops the message. */
+    website: [''],
     basicInfo: this.fb.nonNullable.group({
       salutation: ['Mr.'],
       name: ['', [notBlank, Validators.maxLength(100)]],
@@ -241,7 +250,7 @@ export class ContactUs {
   }
 
   /** Next on steps 1-2, Send on step 3. */
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (this.step() < 3) {
       const group = this.currentGroup();
       if (group.invalid) {
@@ -252,29 +261,48 @@ export class ContactUs {
       return;
     }
 
+    if (this.status() === 'sending') {
+      return;
+    }
+
     // Final step: every step must be valid before sending
-    const firstInvalidStep = Object.values(this.form.controls).findIndex(group => group.invalid);
+    const { basicInfo, timeAttendance, accessControl } = this.form.controls;
+    const firstInvalidStep = [basicInfo, timeAttendance, accessControl].findIndex(group => group.invalid);
     if (firstInvalidStep !== -1) {
       this.form.markAllAsTouched();
       this.goToStep(firstInvalidStep + 1);
       return;
     }
 
-    // TODO: send to the backend API once it is built
-    console.log('Contact form object:', this.buildPayload());
+    this.status.set('sending');
+    try {
+      await this.api.submit('contact', this.buildPayload());
+      this.form.reset();
+      this.step.set(1);
+      this.status.set('success');
+    } catch (error) {
+      this.errorText.set(this.api.errorMessage(error));
+      this.status.set('error');
+    }
+    this.scrollToCard();
   }
 
   private goToStep(step: number): void {
     this.step.set(step);
+    this.scrollToCard();
+  }
+
+  private scrollToCard(): void {
     this.formCard()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   private buildPayload() {
-    const { basicInfo: b, timeAttendance: t, accessControl: a } = this.form.getRawValue();
+    const { website, basicInfo: b, timeAttendance: t, accessControl: a } = this.form.getRawValue();
     const text = (value: string) => value.trim();
     const checked = (group: Record<string, boolean>) => Object.keys(group).filter(key => group[key]);
 
     return {
+      website,
       basicInfo: {
         salutation: b.salutation,
         name: text(b.name),
@@ -310,7 +338,6 @@ export class ContactUs {
         contactPreference: a.contactPreference,
         notes: text(a.notes),
       },
-      submittedAt: new Date().toISOString(),
     };
   }
 }

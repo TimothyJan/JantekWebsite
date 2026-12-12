@@ -131,10 +131,12 @@
             </div>
         </div>
 
-        <!-- Right Column: Multi-step Form (backend not built yet) -->
+        <!-- Right Column: Multi-step Form -->
         <div class="elementor-column elementor-col-50 form-col">
             <div class="form-card" #formCard>
-                <p class="form-incomplete-note">INCOMPLETE - IN PROGRESS, NEED TO MAKE BACKEND</p>
+
+                <!-- Sending / success / error message -->
+                <app-form-status [state]="status()" [errorMessage]="errorText()" />
 
                 <!-- Step indicator -->
                 <div class="form-steps">
@@ -152,6 +154,11 @@
                 </div>
 
                 <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+                    <!-- Honeypot: hidden from people, bots fill it in -->
+                    <div aria-hidden="true" style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;">
+                        <label>Leave this field empty <input type="text" formControlName="website" tabindex="-1" autocomplete="off"></label>
+                    </div>
 
                     <!-- ===================== STEP 1: BASIC INFO ===================== -->
                     @if (step() === 1) {
@@ -428,8 +435,8 @@
                         </div>
 
                         <div class="form-button-row">
-                            <button type="button" class="form-prev-btn" (click)="previous()">Previous</button>
-                            <button type="submit" class="form-next-btn">Send</button>
+                            <button type="button" class="form-prev-btn" (click)="previous()" [disabled]="status() === 'sending'">Previous</button>
+                            <button type="submit" class="form-next-btn" [disabled]="status() === 'sending'">{{ status() === 'sending' ? 'Sending…' : 'Send' }}</button>
                         </div>
                     }
 
